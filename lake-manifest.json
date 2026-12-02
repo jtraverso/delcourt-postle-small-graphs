@@ -27,6 +27,18 @@
    "configFile": "lakefile.toml"
   },
   {
+   "url": "https://github.com/jtraverso/mader-connectivity",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "b471abcdfbb303aabc1af26f4531e080729bb469",
+   "name": "mader_connectivity",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "b471abcdfbb303aabc1af26f4531e080729bb469",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/jtraverso/hadwiger-mader",
    "type": "git",
    "subDir": null,

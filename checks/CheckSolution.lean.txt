@@ -6,6 +6,10 @@ set_option pp.all true
 #check @DelcourtPostle.thm15_of_thm16
 #check @DelcourtPostle.little_lemma
 #check @DelcourtPostle.small_dense_subgraph_of_np
+#check @DelcourtPostle.np_bipartite
+#check @DelcourtPostle.small_dense_subgraph
+#check @DelcourtPostle.small_connected_subgraph_of_np
+#check @DelcourtPostle.small_connected_subgraph
 #print DelcourtPostle.Thm16
 #print DelcourtPostle.nbr
 #print DelcourtPostle.inSum
@@ -13,3 +17,4 @@ set_option pp.all true
 #print DelcourtPostle.NPBipartite
 #print CliqueMinors.MinorModel
 #print CliqueMinors.IsMinor
+#print Mader.IsKConnected

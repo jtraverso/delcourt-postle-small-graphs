@@ -16,6 +16,11 @@ name = "kostochka_thomason"
 git = "https://github.com/jtraverso/kostochka-thomason-minors"
 rev = "c7ddf34b1e4f9ba71932003c91176e2e6bb92d9f"
 
+[[require]]
+name = "mader_connectivity"
+git = "https://github.com/jtraverso/mader-connectivity"
+rev = "b471abcdfbb303aabc1af26f4531e080729bb469"
+
 [[lean_lib]]
 name = "DelcourtPostle"
 globs = ["DelcourtPostle.+"]

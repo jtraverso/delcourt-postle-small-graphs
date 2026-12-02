@@ -7,7 +7,11 @@
     "DelcourtPostle.colorable_of_not_isMinor",
     "DelcourtPostle.thm15_of_thm16",
     "DelcourtPostle.little_lemma",
-    "DelcourtPostle.small_dense_subgraph_of_np"
+    "DelcourtPostle.small_dense_subgraph_of_np",
+    "DelcourtPostle.np_bipartite",
+    "DelcourtPostle.small_dense_subgraph",
+    "DelcourtPostle.small_connected_subgraph_of_np",
+    "DelcourtPostle.small_connected_subgraph"
   ],
   "definition_names": [
     "DelcourtPostle.Thm16",

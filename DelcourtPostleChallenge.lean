@@ -27,6 +27,18 @@ jtraverso/hadwiger-mader).
 * `DelcourtPostle.small_dense_subgraph_of_np` (**Theorem 2.3**, small dense subgraphs, without its
   last step through Mader's lemma), assuming the unbalanced bipartite density theorem of
   Norin–Postle (Theorem 4.1 of the paper) as the explicit hypothesis `NPBipartite C₁`.
+
+Version 2 adds (`Mader.IsKConnected` is copied verbatim from `MaderLib/Mader.lean` of the
+registered entry PALOMAR-2026-10-23-000016, jtraverso/mader-connectivity):
+
+* `DelcourtPostle.np_bipartite` (**Norin–Postle, Theorem 3.2** = Theorem 4.1 of the paper): the
+  unbalanced bipartite density theorem holds with some constant, `∃ C₁, NPBipartite C₁`.
+* `DelcourtPostle.small_dense_subgraph`: the conclusion of `small_dense_subgraph_of_np` without
+  hypothesis.
+* `DelcourtPostle.small_connected_subgraph_of_np` (**Theorem 2.3** with its final step through
+  Mader's lemma, assuming `NPBipartite C₁`) and `DelcourtPostle.small_connected_subgraph`
+  (**Theorem 2.3**, unconditional): a nonempty `k`-connected induced subgraph on at most
+  `C² t log³ t` vertices.
 -/
 
 @[expose] public section
@@ -50,6 +62,17 @@ structure MinorModel (G : SimpleGraph V) (H : SimpleGraph W) where
 def IsMinor (H : SimpleGraph W) (G : SimpleGraph V) : Prop := Nonempty (MinorModel G H)
 
 end CliqueMinors
+
+namespace Mader
+
+variable {V : Type*}
+
+/-- `G` is `k`-connected: it has more than `k` vertices and stays connected after the deletion of
+any set of fewer than `k` vertices. -/
+def IsKConnected [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=
+  k < Fintype.card V ∧ ∀ S : Set V, S.ncard < k → (G.induce Sᶜ).Connected
+
+end Mader
 
 open CliqueMinors
 
@@ -155,6 +178,50 @@ theorem small_dense_subgraph_of_np (C₁ : ℝ) (hNP : NPBipartite.{u} C₁) :
       ¬ IsMinor (⊤ : SimpleGraph (Fin t)) G →
       ∃ R : Finset V, R.Nonempty ∧ (R.card : ℝ) ≤ (C : ℝ) ^ 2 * t * Real.log t ^ 3 ∧
         2 * k * R.card ≤ (G.induce (R : Set V)).edgeFinset.card := by
+  sorry
+
+/-! ## Theorem 4.1 (Norin–Postle) and Theorem 2.3 (version 2) -/
+
+/-- **Norin–Postle, Theorem 3.2** (Theorem 4.1 of Delcourt–Postle), the unbalanced bipartite
+density theorem: there is `C₁` such that for `t ≥ 3`, a graph without a `K_t` minor has at most
+`C₁ t √(log t) √(|A||B|) + (t - 2)(|A| + |B|)` edges between disjoint vertex sets `A` and `B`. -/
+theorem np_bipartite : ∃ C₁ : ℝ, NPBipartite.{u} C₁ := by
+  sorry
+
+open Classical in
+/-- **Delcourt–Postle, Theorem 2.3** before its final application of Mader's lemma
+(unconditional): the conclusion of `small_dense_subgraph_of_np`. -/
+theorem small_dense_subgraph :
+    ∃ C : ℕ, 1 ≤ C ∧ ∀ t k : ℕ, 1 ≤ t → t ≤ k → ∀ (V : Type u) [Fintype V] [Nonempty V]
+      (G : SimpleGraph V), C * k * Fintype.card V ≤ G.edgeFinset.card →
+      ¬ IsMinor (⊤ : SimpleGraph (Fin t)) G →
+      ∃ R : Finset V, R.Nonempty ∧ (R.card : ℝ) ≤ (C : ℝ) ^ 2 * t * Real.log t ^ 3 ∧
+        2 * k * R.card ≤ (G.induce (R : Set V)).edgeFinset.card := by
+  sorry
+
+open Classical in
+/-- **Delcourt–Postle, Theorem 2.3**, assuming the Norin–Postle bipartite density theorem: there
+is an integer `C ≥ 1` such that for integers `1 ≤ t ≤ k`, every graph with at least `C k |V|` edges
+and no `K_t` minor has a nonempty vertex set `S` with `|S| ≤ C² t log³ t` inducing a `k`-connected
+subgraph. -/
+theorem small_connected_subgraph_of_np (C₁ : ℝ) (hNP : NPBipartite.{u} C₁) :
+    ∃ C : ℕ, 1 ≤ C ∧ ∀ t k : ℕ, 1 ≤ t → t ≤ k → ∀ (V : Type u) [Fintype V] [Nonempty V]
+      (G : SimpleGraph V), C * k * Fintype.card V ≤ G.edgeFinset.card →
+      ¬ IsMinor (⊤ : SimpleGraph (Fin t)) G →
+      ∃ S : Finset V, S.Nonempty ∧ Mader.IsKConnected (G.induce (S : Set V)) k ∧
+        (S.card : ℝ) ≤ (C : ℝ) ^ 2 * t * Real.log t ^ 3 := by
+  sorry
+
+open Classical in
+/-- **Delcourt–Postle, Theorem 2.3** (unconditional): there is an integer `C ≥ 1` such that for
+integers `1 ≤ t ≤ k`, every graph with at least `C k |V|` edges and no `K_t` minor has a nonempty
+vertex set `S` with `|S| ≤ C² t log³ t` inducing a `k`-connected subgraph. -/
+theorem small_connected_subgraph :
+    ∃ C : ℕ, 1 ≤ C ∧ ∀ t k : ℕ, 1 ≤ t → t ≤ k → ∀ (V : Type u) [Fintype V] [Nonempty V]
+      (G : SimpleGraph V), C * k * Fintype.card V ≤ G.edgeFinset.card →
+      ¬ IsMinor (⊤ : SimpleGraph (Fin t)) G →
+      ∃ S : Finset V, S.Nonempty ∧ Mader.IsKConnected (G.induce (S : Set V)) k ∧
+        (S.card : ℝ) ≤ (C : ℝ) ^ 2 * t * Real.log t ^ 3 := by
   sorry
 
 end DelcourtPostle

@@ -271,6 +271,190 @@ DelcourtPostle.small_dense_subgraph_of_np.{u_1} : ∀ (C₁ : Real) (hNP : Delco
                                         (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R) x))
                                   G (fun (a b : V) => Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G a b)) a
                                   b))))))
+DelcourtPostle.np_bipartite.{u_1} : @Exists.{1} Real fun (C₁ : Real) => DelcourtPostle.NPBipartite.{u_1} C₁
+DelcourtPostle.small_dense_subgraph.{u_1} : @Exists.{1} Nat fun (C : Nat) =>
+  And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) C)
+    (∀ (t k : Nat),
+      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) t →
+        @LE.le.{0} Nat instLENat t k →
+          ∀ (V : Type u_1) [inst : Fintype.{u_1} V] [Nonempty.{u_1 + 1} V] (G : SimpleGraph.{u_1} V),
+            @LE.le.{0} Nat instLENat
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) C k) (@Fintype.card.{u_1} V inst))
+                (@Finset.card.{u_1} (Sym2.{u_1} V)
+                  (@SimpleGraph.edgeFinset.{u_1} V G
+                    (@SimpleGraph.fintypeEdgeSet.{u_1} V G (@Sym2.instFintype.{u_1} V inst) fun (a b : V) =>
+                      Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G a b)))) →
+              Not
+                  (@CliqueMinors.IsMinor.{u_1, 0} V (Fin t)
+                    (@Top.top.{0} (SimpleGraph.{0} (Fin t))
+                      (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin t))
+                        (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin t))
+                          (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin t))
+                            (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin t))))))
+                    G) →
+                @Exists.{u_1 + 1} (Finset.{u_1} V) fun (R : Finset.{u_1} V) =>
+                  And (@Finset.Nonempty.{u_1} V R)
+                    (And
+                      (@LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} V R))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Nat.cast.{0} Real Real.instNatCast C)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (@Nat.cast.{0} Real Real.instNatCast t))
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (Real.log (@Nat.cast.{0} Real Real.instNatCast t))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+                      (@LE.le.{0} Nat instLENat
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                          (@Finset.card.{u_1} V R))
+                        (@Finset.card.{u_1}
+                          (Sym2.{u_1}
+                            (@Set.Elem.{u_1} V
+                              (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R)))
+                          (@SimpleGraph.edgeFinset.{u_1}
+                            (@Set.Elem.{u_1} V
+                              (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R))
+                            (@SimpleGraph.induce.{u_1} V
+                              (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R) G)
+                            (@SimpleGraph.fintypeEdgeSet.{u_1}
+                              (@Set.Elem.{u_1} V
+                                (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R))
+                              (@SimpleGraph.induce.{u_1} V
+                                (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R) G)
+                              (@Sym2.instFintype.{u_1}
+                                (@Set.Elem.{u_1} V
+                                  (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R))
+                                (@FinsetCoe.fintype.{u_1} V R))
+                              fun
+                                (a b :
+                                  @Set.Elem.{u_1} V
+                                    (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R)) =>
+                              @SimpleGraph.instDecidableComapAdj.{u_1, u_1}
+                                (@Subtype.{u_1 + 1} V fun (x : V) =>
+                                  @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                    (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R) x)
+                                V
+                                (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                                  (Function.Embedding.{u_1 + 1, u_1 + 1}
+                                    (@Subtype.{u_1 + 1} V fun (x : V) =>
+                                      @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                        (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R) x)
+                                    V)
+                                  (@Subtype.{u_1 + 1} V fun (x : V) =>
+                                    @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                      (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R) x)
+                                  (fun
+                                      (x :
+                                        @Subtype.{u_1 + 1} V fun (x : V) =>
+                                          @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                            (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R)
+                                            x) =>
+                                    V)
+                                  (@Function.instFunLikeEmbedding.{u_1 + 1, u_1 + 1}
+                                    (@Subtype.{u_1 + 1} V fun (x : V) =>
+                                      @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                        (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R) x)
+                                    V)
+                                  (@Function.Embedding.subtype.{u_1 + 1} V fun (x : V) =>
+                                    @Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                      (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) R) x))
+                                G (fun (a b : V) => Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G a b)) a b))))))
+DelcourtPostle.small_connected_subgraph_of_np.{u_1} : ∀ (C₁ : Real) (hNP : DelcourtPostle.NPBipartite.{u_1} C₁),
+  @Exists.{1} Nat fun (C : Nat) =>
+    And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) C)
+      (∀ (t k : Nat),
+        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) t →
+          @LE.le.{0} Nat instLENat t k →
+            ∀ (V : Type u_1) [inst : Fintype.{u_1} V] [Nonempty.{u_1 + 1} V] (G : SimpleGraph.{u_1} V),
+              @LE.le.{0} Nat instLENat
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) C k) (@Fintype.card.{u_1} V inst))
+                  (@Finset.card.{u_1} (Sym2.{u_1} V)
+                    (@SimpleGraph.edgeFinset.{u_1} V G
+                      (@SimpleGraph.fintypeEdgeSet.{u_1} V G (@Sym2.instFintype.{u_1} V inst) fun (a b : V) =>
+                        Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G a b)))) →
+                Not
+                    (@CliqueMinors.IsMinor.{u_1, 0} V (Fin t)
+                      (@Top.top.{0} (SimpleGraph.{0} (Fin t))
+                        (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin t))
+                          (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin t))
+                            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin t))
+                              (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin t))))))
+                      G) →
+                  @Exists.{u_1 + 1} (Finset.{u_1} V) fun (S : Finset.{u_1} V) =>
+                    And (@Finset.Nonempty.{u_1} V S)
+                      (And
+                        (@Mader.IsKConnected.{u_1}
+                          (@Set.Elem.{u_1} V
+                            (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) S))
+                          (@FinsetCoe.fintype.{u_1} V S)
+                          (@SimpleGraph.induce.{u_1} V
+                            (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) S) G)
+                          k)
+                        (@LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} V S))
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (@Nat.cast.{0} Real Real.instNatCast C)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (@Nat.cast.{0} Real Real.instNatCast t))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (Real.log (@Nat.cast.{0} Real Real.instNatCast t))
+                              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))))
+DelcourtPostle.small_connected_subgraph.{u_1} : @Exists.{1} Nat fun (C : Nat) =>
+  And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) C)
+    (∀ (t k : Nat),
+      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) t →
+        @LE.le.{0} Nat instLENat t k →
+          ∀ (V : Type u_1) [inst : Fintype.{u_1} V] [Nonempty.{u_1 + 1} V] (G : SimpleGraph.{u_1} V),
+            @LE.le.{0} Nat instLENat
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) C k) (@Fintype.card.{u_1} V inst))
+                (@Finset.card.{u_1} (Sym2.{u_1} V)
+                  (@SimpleGraph.edgeFinset.{u_1} V G
+                    (@SimpleGraph.fintypeEdgeSet.{u_1} V G (@Sym2.instFintype.{u_1} V inst) fun (a b : V) =>
+                      Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G a b)))) →
+              Not
+                  (@CliqueMinors.IsMinor.{u_1, 0} V (Fin t)
+                    (@Top.top.{0} (SimpleGraph.{0} (Fin t))
+                      (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin t))
+                        (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin t))
+                          (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin t))
+                            (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin t))))))
+                    G) →
+                @Exists.{u_1 + 1} (Finset.{u_1} V) fun (S : Finset.{u_1} V) =>
+                  And (@Finset.Nonempty.{u_1} V S)
+                    (And
+                      (@Mader.IsKConnected.{u_1}
+                        (@Set.Elem.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) S))
+                        (@FinsetCoe.fintype.{u_1} V S)
+                        (@SimpleGraph.induce.{u_1} V
+                          (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) S) G)
+                        k)
+                      (@LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} V S))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat
+                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                              (@Nat.cast.{0} Real Real.instNatCast C)
+                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (@Nat.cast.{0} Real Real.instNatCast t))
+                          (@HPow.hPow.{0, 0, 0} Real Nat Real
+                            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                            (Real.log (@Nat.cast.{0} Real Real.instNatCast t))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))))
 def DelcourtPostle.Thm16.{u} : (C : Real) → Prop :=
 fun (C : Real) =>
   ∀ (t : Nat),
@@ -469,3 +653,10 @@ def CliqueMinors.IsMinor.{u_1, u_2} : {V : Type u_1} →
   {W : Type u_2} → (H : SimpleGraph.{u_2} W) → (G : SimpleGraph.{u_1} V) → Prop :=
 fun {V : Type u_1} {W : Type u_2} (H : SimpleGraph.{u_2} W) (G : SimpleGraph.{u_1} V) =>
   Nonempty.{max (u_2 + 1) (u_1 + 1)} (@CliqueMinors.MinorModel.{u_1, u_2} V W G H)
+def Mader.IsKConnected.{u_1} : {V : Type u_1} → [Fintype.{u_1} V] → (G : SimpleGraph.{u_1} V) → (k : Nat) → Prop :=
+fun {V : Type u_1} [inst : Fintype.{u_1} V] (G : SimpleGraph.{u_1} V) (k : Nat) =>
+  And (@LT.lt.{0} Nat instLTNat k (@Fintype.card.{u_1} V inst))
+    (∀ (S : Set.{u_1} V),
+      @LT.lt.{0} Nat instLTNat (@Set.ncard.{u_1} V S) k →
+        @SimpleGraph.Connected.{u_1} (@Set.Elem.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) S))
+          (@SimpleGraph.induce.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) S) G))

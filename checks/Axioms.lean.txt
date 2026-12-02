@@ -5,3 +5,7 @@ import DelcourtPostleSolution
 #print axioms DelcourtPostle.thm15_of_thm16
 #print axioms DelcourtPostle.little_lemma
 #print axioms DelcourtPostle.small_dense_subgraph_of_np
+#print axioms DelcourtPostle.np_bipartite
+#print axioms DelcourtPostle.small_dense_subgraph
+#print axioms DelcourtPostle.small_connected_subgraph_of_np
+#print axioms DelcourtPostle.small_connected_subgraph
