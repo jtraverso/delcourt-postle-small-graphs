@@ -89,7 +89,7 @@ theorem small_dense_subgraph_of_np (C₁ : ℝ) (hNP : NPBipartite.{u} C₁) :
   have hG₀E : G₀.edgeFinset = E := by
     ext e
     rw [mem_edgeFinset, edgeSet_fromEdgeSet]
-    simp only [Set.mem_sdiff, mem_coe, Set.mem_ofPred_eq]
+    simp only [Set.mem_sdiff, mem_coe]
     constructor
     · exact fun h => h.1
     · intro h
@@ -112,7 +112,7 @@ theorem small_dense_subgraph_of_np (C₁ : ℝ) (hNP : NPBipartite.{u} C₁) :
   have h4 : 2 * (2 * k * R.card) ≤ 2 * (G.induce (R : Set V)).edgeFinset.card := by
     rw [← heq]
     calc 2 * (2 * k * R.card) = 4 * k * R.card := by ring
-      _ ≤ inSum G R := le_trans hRdens hmono
+      _ ≤ inSum G R := le_trans hRdens (by convert hmono)
   exact Nat.le_of_mul_le_mul_left h4 (by norm_num)
 
 end DelcourtPostle
