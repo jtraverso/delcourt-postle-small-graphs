@@ -1,0 +1,29 @@
+name = "delcourt_postle"
+version = "0.1.0"
+defaultTargets = ["DelcourtPostle", "DelcourtPostleChallenge", "DelcourtPostleSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "kostochka_thomason"
+git = "https://github.com/jtraverso/kostochka-thomason-minors"
+rev = "c7ddf34b1e4f9ba71932003c91176e2e6bb92d9f"
+
+[[lean_lib]]
+name = "DelcourtPostle"
+globs = ["DelcourtPostle.+"]
+
+[[lean_lib]]
+name = "DelcourtPostleChallenge"
+roots = ["DelcourtPostleChallenge"]
+
+[[lean_lib]]
+name = "DelcourtPostleSolution"
+roots = ["DelcourtPostleSolution"]

@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Delcourt–Postle: colouring small K_t-minor-free graphs, Lemma 4.2 and small dense subgraphs"
+  description: >-
+    A Lean 4 / Mathlib formalization of parts of Delcourt and Postle, Reducing linear Hadwiger's
+    conjecture to coloring small graphs. Unconditional: duchet_meyniel (Duchet–Meyniel 1982, the
+    paper's Theorem 3.3 with 2t − 3 in place of 2(t − 1): for t ≥ 2, if G has no K_t minor then
+    every vertex set S contains an independent set I with |S| ≤ (2t − 3)|I|);
+    colorable_of_hallRatio (Lemma 3.1 and Corollary 3.2: if every vertex set S contains an
+    independent set I with |S| ≤ p|I|, p ≥ 1, then χ(G) ≤ ⌊(2 + max(log(|V|/p), 0))·p⌋);
+    colorable_of_not_isMinor (a K_t-minor-free graph on n vertices, t ≥ 2, is
+    ⌊(2 + max(log(n/(2t − 3)), 0))·(2t − 3)⌋-colourable); little_lemma (Lemma 4.2: for r > 2,
+    δ > 0 and (r − 2)e(G[S]) > (r − 1)δ|S| + e(S, V∖S), some nonempty S' ⊆ S has minimum degree
+    at least δ in G[S'] and deg_G(v) ≤ r|N(v) ∩ S'| for v ∈ S'). Conditional, with the missing
+    theorems as explicit hypotheses: thm15_of_thm16 (Section 3: if Theorem 1.6 holds with some
+    constant C, stated as the Prop Thm16 C, then there is C' > 0 with χ(G) ≤ ⌈C' t log log t⌉ for
+    every t ≥ 3 and every finite graph G without a K_t minor; this is Theorem 1.5 conditional on
+    Theorem 1.6); small_dense_subgraph_of_np (Theorem 2.3 before its final appeal to Mader's
+    lemma, assuming the Norin–Postle unbalanced bipartite density theorem, Theorem 4.1, stated as
+    the Prop NPBipartite C₁: there is an integer C ≥ 1 such that for integers 1 ≤ t ≤ k every
+    finite graph with at least Ck|V| edges and no K_t minor has a nonempty vertex set R with
+    |R| ≤ C² t log³ t spanning at least 2k|R| edges). Theorem 1.5 and Theorem 1.6 are not proved
+    unconditionally. Minors are branch-set models with the definition of the registered entry
+    PALOMAR-2026-10-16-000001; the Kostochka–Thomason bound comes from PALOMAR-2026-11-04-000001
+    (pinned dependency). log is the natural logarithm (Real.log). Six statements.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C83", "05C35"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Reducing linear Hadwiger's conjecture to coloring small graphs"
+    authors:
+      - "Michelle Delcourt"
+      - "Luke Postle"
+    id: "arXiv:2108.01633"
+    type: "paper"
+    location: "Journal of the American Mathematical Society (2024); arXiv:2108.01633v5: Section 3 (Lemma 3.1, Corollary 3.2, Theorem 3.3, proof of Theorem 1.5 from Theorem 1.6), Lemma 4.2, Theorem 2.3 (Section 4.2)."
+    relationship: "formalizes"
+    note: >-
+      Section 3 and Lemma 4.2 are formalized as stated (Theorem 3.3 with the sharper 2t − 3 that
+      the classical proof gives). The deduction of Theorem 1.5 from Theorem 1.6 follows Section 3
+      with an existential constant. Theorem 2.3 follows the proof of Section 4.2 (maximal family of
+      contracted connected sets of size ⌈10 log² t (t/k)²⌉, the sets X, Y, Z, T, S, Lemma 4.2 with
+      r = 3 and δ = 2d/5, a maximal further contracted set, R = N(x_{m+1}) \ X); its last line
+      (Mader's lemma, a k-connected subgraph of G[R]) is not included. Theorem 4.3 (the explicit
+      Kostochka bound 30 t √(log t)) is replaced by the Kostochka–Thomason bound with an
+      existential constant, which only changes the constant C. Theorem 4.1 (Norin–Postle) is a
+      hypothesis. Not formalized: Theorem 1.6 and Sections 5–7 (they rely on Girão–Narayanan,
+      Bollobás–Thomason, Wollan and Kawarabayashi), Corollaries 1.7–1.10 and 3.5. The
+      formalization is by a different author; the article's authors were not involved.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Connectivity and choosability of graphs with no K_t minor"
+    authors:
+      - "Sergey Norin"
+      - "Luke Postle"
+    id: "arXiv:2004.10367"
+    type: "paper"
+    location: "arXiv:2004.10367: Theorem 3.2 (Theorem 4.1 of Delcourt–Postle)."
+    relationship: "background"
+    note: "Its bipartite density theorem is the explicit hypothesis NPBipartite C₁ of small_dense_subgraph_of_np; it is not proved here."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Hadwiger's number and the stability number"
+    authors:
+      - "Pierre Duchet"
+      - "Henri Meyniel"
+    type: "paper"
+    location: "P. Duchet, H. Meyniel, On Hadwiger's number and the stability number, Annals of Discrete Mathematics 13 (1982), 71–74."
+    relationship: "formalizes"
+    note: "The classical proof: a connected dominating set grown greedily around an independent set, induction on t and |S|."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-04-000001 (jtraverso/kostochka-thomason-minors @ c7ddf34)"
+    relationship: "builds-on"
+    note: "Pinned dependency: KostochkaThomason.kostochka_thomason gives the density bound used in Theorem 2.3."
+  - id: "PALOMAR-2026-10-16-000001 (jtraverso/hadwiger-mader @ cb10154)"
+    relationship: "builds-on"
+    note: >-
+      Transitive dependency. The definitions MinorModel and IsMinor are copied verbatim from its
+      library (CliqueMinorsLib/Minors.lean) into the Challenge; its connectivity lemmas for branch
+      sets are used in the proofs.
+
+status:
+  scope: >-
+    Proved unconditionally: Duchet–Meyniel, Lemma 3.1/Corollary 3.2, the colouring of small
+    K_t-minor-free graphs, Lemma 4.2. Proved under explicit hypotheses: Theorem 1.6 ⇒ Theorem 1.5;
+    Theorem 2.3 (without the Mader step) assuming Theorem 4.1. Not formalized: Theorem 1.6
+    (Sections 5–7), Theorem 4.1, Corollaries 1.7–1.10 and 3.5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the Lean development (DelcourtPostle/), the Challenge/Solution pair and the
+        packaging under the author's direction. Checked with a local build, a comparison of the
+        elaborated Challenge and Solution statements (pp.all) and #print axioms (Lean
+        v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about one day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    Finite simple graphs (Mathlib SimpleGraph on a Fintype). A K_t minor is a branch-set model.
+    Hall ratio bounds are stated as "every vertex set S contains an independent set I with
+    |S| ≤ p|I|". Theorem 3.3 is proved with 2t − 3 instead of 2(t − 1). e(G[S]) and e(S, V∖S) in
+    Lemma 4.2 are the degree sums inSum G S / 2 and outSum G S. Theorem 1.6 is the hypothesis
+    Thm16 C, in which the maximum f(G, t) is replaced by an arbitrary upper bound φ ≥ 0 and a
+    subgraph H of G is a spanning subgraph H ≤ G restricted to a vertex set S (equivalent
+    formulations); graphs live in a fixed universe. Theorem 2.3 concludes with a dense set R
+    (e(G[R]) ≥ 2k|R|, i.e. d(G[R]) ≥ 2k) rather than a k-connected subgraph, and its constant C
+    is existential. Theorem 4.1 is the hypothesis NPBipartite C₁, counting edges between two
+    disjoint sets of a K_t-minor-free graph (equivalent to the bipartite formulation).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the statements and the definitions against the source. No independent human review of the
+    formalization has been performed.
+
+alignment:
+  namespace: "DelcourtPostle"
+  statements:
+    - {source: "Duchet–Meyniel 1982; Delcourt–Postle Theorem 3.3", lean: "DelcourtPostle.duchet_meyniel", module: "DelcourtPostleChallenge", status: "proved"}
+    - {source: "Delcourt–Postle Lemma 3.1 and Corollary 3.2", lean: "DelcourtPostle.colorable_of_hallRatio", module: "DelcourtPostleChallenge", status: "proved"}
+    - {source: "Delcourt–Postle Section 3 (small graphs)", lean: "DelcourtPostle.colorable_of_not_isMinor", module: "DelcourtPostleChallenge", status: "proved"}
+    - {source: "Delcourt–Postle Section 3, Theorem 1.6 ⇒ Theorem 1.5", lean: "DelcourtPostle.thm15_of_thm16", module: "DelcourtPostleChallenge", status: "proved"}
+    - {source: "Delcourt–Postle Lemma 4.2", lean: "DelcourtPostle.little_lemma", module: "DelcourtPostleChallenge", status: "proved"}
+    - {source: "Delcourt–Postle Theorem 2.3 (assuming Theorem 4.1, without the Mader step)", lean: "DelcourtPostle.small_dense_subgraph_of_np", module: "DelcourtPostleChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.

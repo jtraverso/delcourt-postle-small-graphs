@@ -1,0 +1,25 @@
+{
+  "challenge_module": "DelcourtPostleChallenge",
+  "solution_module": "DelcourtPostleSolution",
+  "theorem_names": [
+    "DelcourtPostle.duchet_meyniel",
+    "DelcourtPostle.colorable_of_hallRatio",
+    "DelcourtPostle.colorable_of_not_isMinor",
+    "DelcourtPostle.thm15_of_thm16",
+    "DelcourtPostle.little_lemma",
+    "DelcourtPostle.small_dense_subgraph_of_np"
+  ],
+  "definition_names": [
+    "DelcourtPostle.Thm16",
+    "DelcourtPostle.nbr",
+    "DelcourtPostle.inSum",
+    "DelcourtPostle.outSum",
+    "DelcourtPostle.NPBipartite"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
