@@ -104,8 +104,8 @@ theorem card_univ_eq (hv : Valid G L D π) (hL : 2 ≤ L) :
     intro y hy
     simp only [Us, mem_filter, mem_univ, true_and] at hy
     rw [← hy.2]; congr 1; ext a; simp [fibre, hy.1]
-  rw [sum_congr rfl h1, sum_congr rfl h2]
-  simp [mul_comm]
+  rw [sum_congr rfl h1, sum_congr rfl h2, sum_const, sum_const, smul_eq_mul, smul_eq_mul]
+  ring
 
 theorem card_image_eq (hv : Valid G L D π) (hL : 2 ≤ L) :
     (univ.image π).card = (Us π).card + (Xs L π).card := by
@@ -139,7 +139,8 @@ variable {H : Finset V} {x : V}
 theorem pi_mem_iff (hHU : H ⊆ Us π) (v : V) : π v ∈ H ↔ v ∈ H := by
   constructor
   · intro h
-    rw [← eq_of_mem_Us (hHU h) rfl]; exact h
+    have e : v = π v := eq_of_mem_Us (hHU h) rfl
+    rw [e]; exact h
   · intro h; rw [fixed_of_mem_Us (hHU h)]; exact h
 
 theorem ext_eq (hHU : H ⊆ Us π) (v : V) :
@@ -148,25 +149,28 @@ theorem ext_eq (hHU : H ⊆ Us π) (v : V) :
 
 theorem symm_reach {B : Finset V} {a b : V} (h : ReflTransGen (InAdj G B) a b) :
     ReflTransGen (InAdj G B) b a :=
-  ReflTransGen.symmetric (fun _ _ h => ⟨h.2.1, h.1, h.2.2.symm⟩) h
+  by
+  induction h with
+  | refl => exact ReflTransGen.refl
+  | tail _ hbc ih => exact ReflTransGen.head ⟨hbc.2.1, hbc.1, hbc.2.2.symm⟩ ih
 
 theorem fibre_ext_in (hHU : H ⊆ Us π) (hx : x ∈ H) {u : V} (hu : u ∈ H) :
     fibre (fun v => contractTo H x (π v)) u = H := by
   ext v
-  simp only [fibre, mem_filter, mem_univ, true_and, ext_eq hHU, hu, if_true]
+  simp only [fibre, mem_filter, mem_univ, true_and, ext_eq hHU, hu, ite_true]
   constructor
   · intro h
     by_contra hv
-    simp only [hv, if_false] at h
+    simp only [hv, ite_false] at h
     exact hv (eq_of_mem_Us (hHU hx) h ▸ hx)
   · intro hv; simp [hv]
 
 theorem fibre_ext_out (hHU : H ⊆ Us π) (hx : x ∈ H) {u : V} (hu : u ∉ H) :
     fibre (fun v => contractTo H x (π v)) u = fibre π u := by
   ext v
-  simp only [fibre, mem_filter, mem_univ, true_and, ext_eq hHU, hu, if_false]
+  simp only [fibre, mem_filter, mem_univ, true_and, ext_eq hHU, hu, ite_false]
   by_cases hv : v ∈ H
-  · simp only [hv, if_true]
+  · simp only [hv, ite_true]
     constructor
     · intro h; exact absurd (eq_of_mem_Us (hHU hx) h.symm ▸ hx) hu
     · intro h
@@ -188,16 +192,16 @@ theorem Valid.extend (hv : Valid G L D π) (hL : 2 ≤ L) (hHU : H ⊆ Us π) (h
     intro w
     rw [hπ'eq]
     by_cases hw : w ∈ H
-    · simp only [hw, if_true, not_true_eq_false, false_and, or_false]; exact eq_comm
-    · simp only [hw, if_false, not_false_eq_true, true_and]
+    · simp only [hw, ite_true, not_true_eq_false, false_and, or_false]; exact eq_comm
+    · simp only [hw, ite_false, not_false_eq_true, true_and]
       constructor
       · exact Or.inr
       · rintro (rfl | h); exact absurd hx hw; exact h
   refine ⟨⟨fun v => ?_, fun u w huw => ?_, fun w hw => ?_, ?_⟩, ?_, hxX⟩
   · rw [hπ'eq v]
     by_cases h : v ∈ H
-    · simp only [h, if_true]; rw [hπ'eq]; simp [hx]
-    · simp only [h, if_false]
+    · simp only [h, ite_true]; rw [hπ'eq]; simp [hx]
+    · simp only [h, ite_false]
       rw [hπ'eq]
       have : π v ∉ H := (pi_mem_iff hHU v).not.2 h
       simp [this, hv.idem]
@@ -215,7 +219,7 @@ theorem Valid.extend (hv : Valid G L D π) (hL : 2 ≤ L) (hHU : H ⊆ Us π) (h
         rw [← pi_mem_iff hHU, this, pi_mem_iff hHU] at hw
         exact hu hw
       rw [hπ'eq, hπ'eq] at huw
-      simp only [hu, hw, if_false] at huw
+      simp only [hu, hw, ite_false] at huw
       exact hv.fib u w huw
   · rcases (hfixed w).1 hw with rfl | ⟨hwH, hpw⟩
     · right; rw [fibre_ext_in hHU hx hx, hcard]
@@ -229,8 +233,8 @@ theorem Valid.extend (hv : Valid G L D π) (hL : 2 ≤ L) (hHU : H ⊆ Us π) (h
       rw [mem_image_iff (fun v => by
         rw [hπ'eq v]
         by_cases h : v ∈ H
-        · simp only [h, if_true]; rw [hπ'eq]; simp [hx]
-        · simp only [h, if_false]
+        · simp only [h, ite_true]; rw [hπ'eq]; simp [hx]
+        · simp only [h, ite_false]
           rw [hπ'eq]
           have : π v ∉ H := (pi_mem_iff hHU v).not.2 h
           simp [this, hv.idem]), hfixed, mem_insert, mem_sdiff, mem_image_iff hv.idem]

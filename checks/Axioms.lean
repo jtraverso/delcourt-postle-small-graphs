@@ -1,0 +1,7 @@
+import DelcourtPostleSolution
+#print axioms DelcourtPostle.duchet_meyniel
+#print axioms DelcourtPostle.colorable_of_hallRatio
+#print axioms DelcourtPostle.colorable_of_not_isMinor
+#print axioms DelcourtPostle.thm15_of_thm16
+#print axioms DelcourtPostle.little_lemma
+#print axioms DelcourtPostle.small_dense_subgraph_of_np

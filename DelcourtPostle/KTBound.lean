@@ -61,10 +61,13 @@ theorem kt_density : ∃ C₀ : ℝ, 2 ≤ C₀ ∧ ∀ t : ℕ, 3 ≤ t → ∀
     exact_mod_cast this.le
   have hn : 0 < Fintype.card V := by
     rcases Nat.eq_zero_or_pos (Fintype.card V) with h | h
-    · rw [h] at hlt; simp at hlt
-      exact absurd hlt (not_lt.2 (Nat.cast_nonneg _))
+    · exfalso
+      have he := G.card_edgeFinset_le_card_choose_two
+      rw [h] at he hlt
+      have he0 : G.edgeFinset.card = 0 := by simpa using he
+      rw [he0] at hlt; simp at hlt
     · exact h
-  haveI : Nonempty V := Fintype.card_pos_iff.1 hn
+  have : Nonempty V := Fintype.card_pos_iff.1 hn
   apply hG
   refine hKT d hd2 V G ?_ t ?_
   · have : (d : ℝ) * Fintype.card V ≤ G.edgeFinset.card :=
@@ -98,8 +101,9 @@ theorem kt_density : ∃ C₀ : ℝ, 2 ≤ C₀ ∧ ∀ t : ℕ, 3 ≤ t → ∀
       have h1 : Real.sqrt (C₀ + 2) ≤ Real.sqrt (2 * C₀) := Real.sqrt_le_sqrt (by linarith)
       have h2 : 2 * Real.sqrt (2 * C₀) ≤ c * C₀ := by
         rw [show 2 * Real.sqrt (2 * C₀) = Real.sqrt (8 * C₀) by
-          rw [show (8 : ℝ) * C₀ = 2 ^ 2 * (2 * C₀) by ring, Real.sqrt_mul (by norm_num),
-            Real.sqrt_sq (by norm_num)]]
+          rw [show (8 : ℝ) * C₀ = 2 ^ 2 * (2 * C₀) by ring,
+            Real.sqrt_mul (show (0 : ℝ) ≤ 2 ^ 2 by norm_num) (2 * C₀),
+            Real.sqrt_sq (show (0 : ℝ) ≤ 2 by norm_num)]]
         rw [Real.sqrt_le_left (by positivity)]
         have : 8 ≤ c ^ 2 * C₀ := by
           rw [div_le_iff₀ (by positivity)] at hCc; linarith
@@ -161,6 +165,8 @@ theorem kt_inSum (C₀ : ℝ) (hC₀ : ∀ t : ℕ, 3 ≤ t → ∀ (W : Type u)
   rw [inSum_eq_induce]
   have hc : Fintype.card (T : Set V) = T.card := by simp
   rw [hc] at h
+  have h2 : ((K.induce (T : Set V)).edgeFinset.card : ℝ) ≤
+      C₀ * t * Real.sqrt (Real.log t) * T.card := by convert h
   push_cast
   linarith
 

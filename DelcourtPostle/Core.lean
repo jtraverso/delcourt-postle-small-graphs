@@ -30,6 +30,16 @@ universe u
 
 variable {V : Type u} [Fintype V]
 
+theorem mul_card_le_sum {s : Finset V} {f : V → ℝ} {c : ℝ} (h : ∀ x ∈ s, c ≤ f x) :
+    c * s.card ≤ ∑ x ∈ s, f x := by
+  have := Finset.card_nsmul_le_sum s f c h
+  rw [nsmul_eq_mul] at this; linarith
+
+theorem sum_le_card_mul {s : Finset V} {f : V → ℝ} {c : ℝ} (h : ∀ x ∈ s, f x ≤ c) :
+    ∑ x ∈ s, f x ≤ s.card * c := by
+  have := Finset.sum_le_card_nsmul s f c h
+  rw [nsmul_eq_mul] at this; exact this
+
 theorem contractTo_singleton (v : V) : contractTo {v} v = id := by
   funext w; unfold contractTo; split_ifs with h
   · exact (mem_singleton.1 h).symm
@@ -46,6 +56,7 @@ theorem contractTo_comp {H : Finset V} {x v : V} (hx : x ∈ H) (hv : v ∉ H) :
     · subst hwv; simp [hw]
     · simp [hw, hwv, hwx]
 
+set_option maxHeartbeats 4000000 in
 theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁) (hC₀0 : 0 ≤ C₀)
     (hKT : ∀ t : ℕ, 3 ≤ t → ∀ (W : Type u) [Fintype W] (G : SimpleGraph W),
       ¬ IsMinor (⊤ : SimpleGraph (Fin t)) G →
@@ -143,8 +154,7 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
     have h := hNP t ht V G' hG'min X Y hXY
     rw [card_interedges_eq, double_count, ← hℓ] at h
     have hE1 : (C * k : ℝ) / 20 * Y.card ≤ ∑ y ∈ Y, ((nbr G' y X).card : ℝ) := by
-      rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
-      exact sum_le_sum fun y hy => by rw [hY] at hy; exact (mem_filter.1 hy).2
+      exact mul_card_le_sum fun y hy => by rw [hY] at hy; exact (mem_filter.1 hy).2
     have := claimY C₁ t k ℓ (C * k) X.card Y.card _ hC₁ ht3 htk' hℓ1
       (by have : 60 * C₁ * k ≤ C * k := mul_le_mul_of_nonneg_right hCC₁ hk0.le; linarith)
       (by positivity) (by positivity) hE1 (by push_cast at h; exact h) (hq ▸ hq1)
@@ -152,8 +162,8 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
   -- (B3) `|Z| (20 log t) ≤ 2 n`
   have hZb : (Z.card : ℝ) * (20 * ℓ) ≤ 2 * n := by
     have h1 : (Z.card : ℝ) * (20 * (C * k) * ℓ) ≤ ∑ v ∈ Z, (G'.degree v : ℝ) := by
-      rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
-      exact sum_le_sum fun v hv => by rw [hZ] at hv; exact (mem_filter.1 hv).2
+      rw [mul_comm]
+      exact mul_card_le_sum fun v hv => by rw [hZ] at hv; exact (mem_filter.1 hv).2
     have h2 : ∑ v ∈ Z, (G'.degree v : ℝ) ≤ 2 * G'.edgeFinset.card := by
       have := sum_degrees_eq_twice_card_edges G'
       have h3 : ∑ v ∈ Z, G'.degree v ≤ ∑ v, G'.degree v :=
@@ -228,8 +238,10 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
     exact mul_lt_mul_of_pos_right h1 hnr
   have hL42 : (3 - 2) * ((inSum G' S : ℝ) / 2) > (3 - 1) * (2 / 5 * (C * k)) * S.card +
       outSum G' S := by
-    have : (0 : ℝ) ≤ C * k := by positivity
-    nlinarith
+    have hDn : (Dk : ℝ) * n = C * k * n / 10 := by rw [hDkr]; ring
+    have hSn : (C * k : ℝ) * S.card ≤ C * k * n :=
+      mul_le_mul_of_nonneg_left hScard (by positivity)
+    linarith
   obtain ⟨S', hS'S, hS'ne, hS'⟩ := little_lemma (G := G') 3 (2 / 5 * (C * k)) (by norm_num)
     (by positivity) S hL42
   have hS'U : S' ⊆ U := hS'S.trans hSU
@@ -244,8 +256,8 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
         mem_singleton_self _, by simp; omega, fun u hu => ?_, ?_⟩
       · rw [mem_singleton.1 hu]
       · rw [contractTo_singleton, quot_id]; exact Nat.le_add_right _ _⟩
-  obtain ⟨hHprod, hxH, hHL, hconn, hloss⟩ := mem_filter.1 hHmem |> fun h =>
-    ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+  obtain ⟨hHprod, hxH, hHL, hconn, hloss⟩ := mem_filter.1 hHmem
+  try dsimp only at hxH hHL hconn hloss
   have hHS' : H ⊆ S' := mem_powerset.1 (mem_product.1 hHprod).1
   have hHU : H ⊆ U := hHS'.trans hS'U
   have hHne : 0 < H.card := card_pos.2 ⟨x, hxH⟩
@@ -268,7 +280,7 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
     · subst hwx; exact h.ne rfl
     · exact contract_not_adj_inner hxH hwH hwx h.symm
   have hR2 : ∀ w, G''.Adj x w → ∃ h ∈ H, G'.Adj h w := fun w h =>
-    (contract_adj_x hxH (hR1 w h)).1 (hG'' ▸ h)
+    (contract_adj_x hxH (hR1 w h)).1 (by rw [← hG'']; exact h)
   obtain ⟨R, hR⟩ : ∃ R : Finset V, R = nbr G'' x univ \ X := ⟨_, rfl⟩
   obtain ⟨R', hR'⟩ : ∃ R' : Finset V, R' = nbr G'' x S' := ⟨_, rfl⟩
   have hRU : ∀ w ∈ R, w ∈ U ∧ w ∉ H := by
@@ -299,8 +311,7 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
     exact le_of_eq (sum_congr rfl fun h _ => (degree_eq_nbr_univ G' h).symm)
   -- the sum `σ = ∑_{h ∈ H} |N(h) ∩ S'|`
   have hσ1 : (2 / 5 * (C * k) : ℝ) * H.card ≤ ∑ h ∈ H, ((nbr G' h S').card : ℝ) := by
-    rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
-    exact sum_le_sum fun h hh => (hS' h (hHS' hh)).1
+    exact mul_card_le_sum fun h hh => (hS' h (hHS' hh)).1
   have hσ2 : ∑ h ∈ H, (G'.degree h : ℝ) ≤ 3 * ∑ h ∈ H, ((nbr G' h S').card : ℝ) := by
     rw [mul_sum]; exact sum_le_sum fun h hh => (hS' h (hHS' hh)).2
   have hσ3 : ∑ h ∈ H, ((nbr G' h S').card : ℝ) ≤ 2 * R'.card := by
@@ -324,8 +335,10 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
     obtain ⟨hvS', hxv⟩ := mem_filter.1 hv'
     have hvH : v ∉ H := hR1 v hxv
     obtain ⟨h, hh, hhv⟩ := hR2 v hxv
-    have hGhv : G.Adj h v := (hG' ▸ (hU ▸ quot_adj_Us (hU ▸ hHU hh) (hU ▸ hS'U hvS'))).1
-      (hG' ▸ hhv)
+    have hhv' : (quot G π).Adj h v := by rw [← hG']; exact hhv
+    have hhUs : h ∈ Us π := by rw [← hU]; exact hHU hh
+    have hvUs : v ∈ Us π := by rw [← hU]; exact hS'U hvS'
+    have hGhv : G.Adj h v := (quot_adj_Us hhUs hvUs).1 hhv'
     -- the larger candidate `H ∪ {v}` violates the edge condition
     have hnot : ¬ G'.edgeFinset.card ≤
         (quot G' (contractTo (insert v H) x)).edgeFinset.card + Dk * H.card := by
@@ -340,7 +353,9 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
             ⟨mem_insert_of_mem hh, mem_insert_self _ _, hGhv⟩
         · exact reach_mono (subset_insert _ _) (hconn u hu)
     push_neg at hnot
-    rw [← contractTo_comp hxH hvH, ← quot_quot, ← hG''] at hnot
+    have hq3 : quot G' (contractTo (insert v H) x) = quot G'' (contractTo {x, v} x) := by
+      rw [hG'', quot_quot, ← contractTo_comp hxH hvH]; rfl
+    rw [hq3] at hnot
     have hlp := loss_pair (K := G'') hxv
     rw [← hG''] at hloss
     -- `|N(v) ∩ N(x)| ≥ d/10`
@@ -356,14 +371,15 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
       simp only [nbr, mem_filter, mem_univ, true_and] at hw
       by_cases hwX : w ∈ X
       · exact mem_union_right _ (mem_filter.2 ⟨hwX, hw.2⟩)
-      · exact mem_union_left _ (mem_filter.2 ⟨by rw [hR]; exact mem_sdiff.2
-          ⟨mem_filter.2 ⟨mem_univ _, hw.1⟩, hwX⟩, hw.2⟩)
+      · have hwR : w ∈ R := by
+          rw [hR]; exact mem_sdiff.2 ⟨mem_filter.2 ⟨mem_univ _, hw.1⟩, hwX⟩
+        exact mem_union_left _ (mem_filter.2 ⟨hwR, hw.2⟩)
     have hvU : v ∈ U := hS'U hvS'
     have hX1 : nbr G'' v X = nbr G' v X := by
       ext w; simp only [nbr, mem_filter]
       constructor
-      · rintro ⟨hw, h⟩; exact ⟨hw, (contract_adj_out hxH hvH (hHX w hw)).1 (hG'' ▸ h)⟩
-      · rintro ⟨hw, h⟩; exact ⟨hw, hG'' ▸ (contract_adj_out hxH hvH (hHX w hw)).2 h⟩
+      · rintro ⟨hw, h⟩; exact ⟨hw, (contract_adj_out hxH hvH (hHX w hw)).1 (by rw [← hG'']; exact h)⟩
+      · rintro ⟨hw, h⟩; exact ⟨hw, by rw [hG'']; exact (contract_adj_out hxH hvH (hHX w hw)).2 h⟩
     have hX2 : ((nbr G' v X).card : ℝ) < (C * k : ℝ) / 20 := by
       have hvS : v ∈ S := hS'S hvS'
       rw [hS] at hvS
@@ -376,16 +392,18 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
       constructor
       · rintro ⟨hw, h⟩
         obtain ⟨hwU, hwH⟩ := hRU w hw
-        have h1 := (contract_adj_out hxH hvH hwH).1 (hG'' ▸ h)
+        have h1 := (contract_adj_out (K := G') hxH hvH hwH).1 (by rw [← hG'']; exact h)
         rw [hG'] at h1
-        exact ⟨hw, (quot_adj_Us (hU ▸ hvU) (hU ▸ hwU)).1 h1⟩
+        exact ⟨hw, (quot_adj_Us (by rw [← hU]; exact hvU) (by rw [← hU]; exact hwU)).1 h1⟩
       · rintro ⟨hw, h⟩
         obtain ⟨hwU, hwH⟩ := hRU w hw
-        refine ⟨hw, hG'' ▸ (contract_adj_out hxH hvH hwH).2 ?_⟩
-        rw [hG']; exact (quot_adj_Us (hU ▸ hvU) (hU ▸ hwU)).2 h
+        refine ⟨hw, ?_⟩
+        rw [hG'']
+        refine (contract_adj_out hxH hvH hwH).2 ?_
+        rw [hG']; exact (quot_adj_Us (by rw [← hU]; exact hvU) (by rw [← hU]; exact hwU)).2 h
     rw [hR3, hX1] at hsplitc
-    have h1 : (Dk : ℝ) ≤ (nbr G v R).card + (nbr G' v X).card := by exact_mod_cast
-      le_trans hcommon hsplitc
+    have h1' := le_trans hcommon hsplitc
+    have h1 : (Dk : ℝ) ≤ (nbr G v R).card + (nbr G' v X).card := by exact_mod_cast h1'
     rw [hDkr] at h1
     linarith
   -- conclusion
@@ -413,8 +431,7 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
     have h1 : (R.card : ℝ) ≤ H.card * (20 * (C * k) * ℓ) := by
       have : (R.card : ℝ) ≤ ∑ h ∈ H, (G'.degree h : ℝ) := by exact_mod_cast hRdeg
       refine le_trans this ?_
-      rw [← nsmul_eq_mul, ← sum_const]
-      exact sum_le_sum hdegH
+      exact sum_le_card_mul hdegH
     have hh : (H.card : ℝ) ≤ L - 1 := by
       have : ((H.card + 1 : ℕ) : ℝ) ≤ L := by exact_mod_cast hHL'
       push_cast at this; linarith
@@ -427,8 +444,7 @@ theorem core (C₁ C₀ : ℝ) (hC₁ : 1 ≤ C₁) (hNP : NPBipartite.{u} C₁)
         sum_le_sum_of_subset_of_nonneg hR'R (fun _ _ _ => by positivity)
       rw [inSum]; push_cast
       refine le_trans ?_ this
-      rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
-      exact sum_le_sum hR'deg
+      exact mul_card_le_sum hR'deg
     have h2 : (4 * k * R.card : ℝ) ≤ inSum G R := by
       have : (4 : ℝ) * k * R.card ≤ (C * k / 20) * R'.card := by
         have h3 : (4 : ℝ) * k * R.card ≤ 4 * k * (6 * R'.card) :=

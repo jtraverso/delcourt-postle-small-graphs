@@ -67,7 +67,8 @@ theorem small_dense_subgraph_of_np (C₁ : ℝ) (hNP : NPBipartite.{u} C₁) :
       have : (1 : ℝ) ≤ N := by linarith
       exact_mod_cast this
     have h2 : 0 < Fintype.card V := Fintype.card_pos
-    have : 0 < 10 * N * k * Fintype.card V := by positivity
+    have : 0 < 10 * N * k * Fintype.card V :=
+      Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by norm_num) h1) (by omega)) h2
     omega
   by_cases ht3 : t ≤ 2
   · exfalso
@@ -88,7 +89,7 @@ theorem small_dense_subgraph_of_np (C₁ : ℝ) (hNP : NPBipartite.{u} C₁) :
   have hG₀E : G₀.edgeFinset = E := by
     ext e
     rw [mem_edgeFinset, edgeSet_fromEdgeSet]
-    simp only [Set.mem_diff, mem_coe, Set.mem_setOf_eq]
+    simp only [Set.mem_sdiff, mem_coe, Set.mem_ofPred_eq]
     constructor
     · exact fun h => h.1
     · intro h
@@ -98,15 +99,20 @@ theorem small_dense_subgraph_of_np (C₁ : ℝ) (hNP : NPBipartite.{u} C₁) :
       exact G.not_isDiag_of_mem_edgeSet this hd
   have hG₀min : ¬ IsMinor (⊤ : SimpleGraph (Fin t)) G₀ := fun h => hmin (isMinor_mono hG₀le h)
   obtain ⟨R, hRne, hRsize, hRdens⟩ := core C₁' C₀ hC₁' hNP' (by linarith) hKT (10 * N) N rfl
-    (by have : (480 : ℝ) ≤ 10 * N := by linarith
-        rw [hCr]; exact_mod_cast this)
+    (by have h48 : (48 : ℝ) ≤ N := by linarith
+        have h48' : 48 ≤ N := by exact_mod_cast h48
+        omega)
     (by rw [hCr]; linarith) (by rw [hCr]; linarith) (by rw [hCr]; linarith)
-    t k (by omega) htk G₀ (by rw [hG₀E, hEcard]) hG₀min
+    t k (by omega) htk G₀ (by convert (congrArg Finset.card hG₀E).trans hEcard) hG₀min
   refine ⟨R, hRne, by exact_mod_cast hRsize, ?_⟩
   have hmono : inSum G₀ R ≤ inSum G R :=
     sum_le_sum fun v _ => card_le_card fun w hw => by
       simp only [nbr, mem_filter] at hw ⊢; exact ⟨hw.1, hG₀le hw.2⟩
-  have := inSum_eq_induce G R
-  omega
+  have heq := inSum_eq_induce G R
+  have h4 : 2 * (2 * k * R.card) ≤ 2 * (G.induce (R : Set V)).edgeFinset.card := by
+    rw [← heq]
+    calc 2 * (2 * k * R.card) = 4 * k * R.card := by ring
+      _ ≤ inSum G R := le_trans hRdens hmono
+  exact Nat.le_of_mul_le_mul_left h4 (by norm_num)
 
 end DelcourtPostle

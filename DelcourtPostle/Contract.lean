@@ -216,7 +216,7 @@ theorem nbr_contract_x (hx : x ∈ H) (W : Finset V) :
 
 theorem degree_contract_x (hx : x ∈ H) :
     (quot K (contractTo H x)).degree x = ∑ w ∈ Hᶜ, hasNbr K H w := by
-  rw [degree_eq_nbr_univ, nbr_contract_x hx, card_filter, univ_sdiff]
+  rw [degree_eq_nbr_univ, nbr_contract_x hx, card_filter, ← compl_eq_univ_sdiff]
   rfl
 
 theorem degree_contract_out (hx : x ∈ H) {w : V} (hw : w ∉ H) :
@@ -275,7 +275,7 @@ theorem twice_edges_contract (hx : x ∈ H) :
     rw [← sum_add_distrib]
     exact sum_congr rfl fun w hw => degree_contract_out hx (mem_compl.1 hw)
   have h3 : ∑ v ∈ H, K.degree v = ∑ v ∈ H, (nbr K v H).card + ∑ w ∈ Hᶜ, (nbr K w H).card := by
-    rw [← double_count, ← sum_add_distrib]
+    rw [← double_count (K := K) H Hᶜ, ← sum_add_distrib]
     exact sum_congr rfl fun v _ => (nbr_card_add v H).symm
   have h4 : ∑ w ∈ Hᶜ, K.degree w = ∑ w ∈ Hᶜ, (nbr K w H).card + ∑ w ∈ Hᶜ, (nbr K w Hᶜ).card := by
     rw [← sum_add_distrib]

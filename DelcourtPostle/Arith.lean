@@ -27,10 +27,17 @@ theorem claimY (C₁ t k ℓ d X Y E : ℝ) (hC₁ : 1 ≤ C₁) (ht : 3 ≤ t) 
     (hd : 60 * C₁ * k ≤ d) (hX0 : 0 ≤ X) (hY0 : 0 ≤ Y) (hE1 : d / 20 * Y ≤ E)
     (hE2 : E ≤ C₁ * t * Real.sqrt ℓ * Real.sqrt (X * Y) + (t - 2) * (X + Y))
     (hlk : 1 ≤ ℓ * (t / k) ^ 2) : Y ≤ ℓ * (t / k) ^ 2 * X := by
-  rcases le_or_lt Y X with hYX | hXY
+  rcases le_or_gt Y X with hYX | hXY
   · nlinarith
   have hk : 0 < k := by linarith
-  have h1 : (t - 2) * (X + Y) ≤ 2 * C₁ * k * Y := by nlinarith
+  have h1 : (t - 2) * (X + Y) ≤ 2 * C₁ * k * Y := by
+    have a1 : (t - 2) * (X + Y) ≤ (t - 2) * (2 * Y) :=
+      mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+    have a2 : (t - 2) * (2 * Y) ≤ k * (2 * Y) :=
+      mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+    have a3 : 0 ≤ k * (2 * Y) := by positivity
+    have a4 : k * (2 * Y) ≤ C₁ * (k * (2 * Y)) := le_mul_of_one_le_left a3 hC₁
+    linarith
   have h2 : C₁ * k * Y ≤ C₁ * t * Real.sqrt ℓ * Real.sqrt (X * Y) := by nlinarith
   have h3 : k * Y ≤ t * Real.sqrt ℓ * Real.sqrt (X * Y) := by
     have := (mul_le_mul_iff_of_pos_left (show 0 < C₁ by linarith)).1
@@ -82,7 +89,13 @@ theorem boundST (C₁ t ℓ n s T E : ℝ) (hC₁ : 1 ≤ C₁) (ht : 3 ≤ t) (
   have h2 : C₁ * t * Real.sqrt ℓ * Real.sqrt (s * T) ≤ C₁ * t * n := by
     have := mul_le_mul_of_nonneg_left h1 (show 0 ≤ C₁ * t by positivity)
     linarith
-  nlinarith
+  have h3 : (t - 2) * (s + T) ≤ t * n := by
+    have := mul_le_mul_of_nonneg_left hsT (show 0 ≤ t - 2 by linarith)
+    nlinarith
+  have h4 : t * n ≤ C₁ * t * n := by
+    have : 0 ≤ t * n := by positivity
+    nlinarith
+  linarith
 
 /-- `e(G'[T]) ≤ (3/10) C₀ t n`. -/
 theorem boundTT (C₀ t ℓ n T I : ℝ) (hC₀ : 0 ≤ C₀) (ht : 0 ≤ t) (hℓ : 1 ≤ ℓ) (hT0 : 0 ≤ T)
@@ -106,6 +119,7 @@ theorem boundR (C t k ℓ L h R : ℝ) (hC : 200 ≤ C) (ht : 1 ≤ t) (htk : t 
     mul_le_mul_of_nonneg_right (le_trans hh hL) (by positivity)
   have h2 : 10 * ℓ ^ 2 * (t / k) ^ 2 * (20 * (C * k) * ℓ) = 200 * C * ℓ ^ 3 * t * (t / k) := by
     field_simp
+    ring
   have h3 : t / k ≤ 1 := by rw [div_le_one hk]; exact htk
   have h4 : 200 * C * ℓ ^ 3 * t * (t / k) ≤ 200 * C * ℓ ^ 3 * t :=
     mul_le_of_le_one_right (by positivity) h3
